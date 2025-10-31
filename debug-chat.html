@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Debug</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .debug-section {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        pre {
+            background: #fff;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        button {
+            background: #F46119;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #ff8a34;
+        }
+        #output {
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <h1>Chat System Debug Tool</h1>
+    
+    <div class="debug-section">
+        <h2>1. Authentication Status</h2>
+        <button onclick="checkAuth()">Check Auth</button>
+        <pre id="auth-status"></pre>
+    </div>
+    
+    <div class="debug-section">
+        <h2>2. Friends List</h2>
+        <button onclick="loadFriends()">Load Friends</button>
+        <pre id="friends-list"></pre>
+    </div>
+    
+    <div class="debug-section">
+        <h2>3. Load Messages</h2>
+        <label>Friend ID: <input type="text" id="friendId" placeholder="Enter friend ID" style="padding: 5px; width: 300px;"></label>
+        <button onclick="loadMessages()">Load Messages</button>
+        <pre id="messages-list"></pre>
+    </div>
+    
+    <div class="debug-section">
+        <h2>4. Test Message Endpoint Directly</h2>
+        <label>Conversation ID: <input type="text" id="convId" placeholder="e.g., conv_68eb8abcfdd9a192f82a449" style="padding: 5px; width: 300px;"></label>
+        <button onclick="testDirectEndpoint()">Test Endpoint</button>
+        <pre id="endpoint-test"></pre>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5050/api';
+        
+        function getAuthToken() {
+            return localStorage.getItem('auth_token_v1') || localStorage.getItem('token');
+        }
+        
+        function getCurrentUser() {
+            const userData = localStorage.getItem('auth_user_v1') || localStorage.getItem('currentUser');
+            return userData ? JSON.parse(userData) : null;
+        }
+        
+        function checkAuth() {
+            const token = getAuthToken();
+            const user = getCurrentUser();
+            
+            const status = {
+                hasToken: !!token,
+                token: token ? token.substring(0, 20) + '...' : 'NO TOKEN',
+                user: user,
+                userId: user?._id || user?.id,
+                username: user?.name || user?.username
+            };
+            
+            document.getElementById('auth-status').textContent = JSON.stringify(status, null, 2);
+        }
+        
+        async function loadFriends() {
+            try {
+                const response = await fetch(`${API_BASE}/friends`, {
+                    headers: {
+                        'Authorization': `Bearer ${getAuthToken()}`
+                    }
+                });
+                
+                const data = await response.json();
+                document.getElementById('friends-list').textContent = JSON.stringify(data, null, 2);
+            } catch (e) {
+                document.getElementById('friends-list').textContent = 'Error: ' + e.message;
+            }
+        }
+        
+        async function loadMessages() {
+            const friendId = document.getElementById('friendId').value;
+            if (!friendId) {
+                alert('Please enter a friend ID');
+                return;
+            }
+            
+            const conversationId = `conv_${friendId}`;
+            const user = getCurrentUser();
+            
+            try {
+                const response = await fetch(`${API_BASE}/chats/${conversationId}/messages`, {
+                    headers: {
+                        'Authorization': `Bearer ${getAuthToken()}`
+                    }
+                });
+                
+                const result = {
+                    status: response.status,
+                    statusText: response.statusText,
+                    data: await response.json()
+                };
+                
+                document.getElementById('messages-list').textContent = JSON.stringify(result, null, 2);
+            } catch (e) {
+                document.getElementById('messages-list').textContent = 'Error: ' + e.message + '\n\n' + e.stack;
+            }
+        }
+        
+        async function testDirectEndpoint() {
+            const convId = document.getElementById('convId').value;
+            if (!convId) {
+                alert('Please enter a conversation ID');
+                return;
+            }
+            
+            try {
+                const url = `${API_BASE}/chats/${convId}/messages`;
+                console.log('Testing URL:', url);
+                
+                const response = await fetch(url, {
+                    headers: {
+                        'Authorization': `Bearer ${getAuthToken()}`
+                    }
+                });
+                
+                const text = await response.text();
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (e) {
+                    data = text;
+                }
+                
+                const result = {
+                    url: url,
+                    status: response.status,
+                    statusText: response.statusText,
+                    headers: Object.fromEntries(response.headers.entries()),
+                    body: data
+                };
+                
+                document.getElementById('endpoint-test').textContent = JSON.stringify(result, null, 2);
+            } catch (e) {
+                document.getElementById('endpoint-test').textContent = 'Error: ' + e.message + '\n\n' + e.stack;
+            }
+        }
+        
+        // Auto-load on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+        });
+    </script>
+</body>
+</html>

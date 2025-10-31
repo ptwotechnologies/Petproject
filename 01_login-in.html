@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>TeamHost - Join now and play mighty games!</title>
+    <meta content="Templines" name="author">
+    <meta content="TeamHost" name="description">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="format-detection" content="telephone=no">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/libs.min.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="page-login">
+
+
+
+    <!-- Loader-->
+    <div id="page-preloader">
+        <div class="preloader-1">
+            <div class="loader-text">Loading</div>
+            <span class="line line-1"></span>
+            <span class="line line-2"></span>
+            <span class="line line-3"></span>
+            <span class="line line-4"></span>
+            <span class="line line-5"></span>
+            <span class="line line-6"></span>
+            <span class="line line-7"></span>
+            <span class="line line-8"></span>
+            <span class="line line-9"></span>
+        </div>
+
+    </div>
+    <!-- Loader end-->
+
+    <div class="login-hero">
+        <div class="login-layout">
+            <div class="login-brand">
+                <img class="login-brand__logo" src="assets/img/logo.png" alt="Persof logo">
+                <p class="login-brand__tag">Allows you to get funding,<br>resources and investor connect</p>
+            </div>
+
+            <div class="login-card" role="region" aria-labelledby="login-title">
+                <div class="login-card__logo">
+                    <img src="assets/img/logo.png" alt="Persof logo" />
+                </div>
+                <h2 id="login-title" class="login-title">Sign Up to explore the tools and resources of the portal</h2>
+
+                <form id="login-page-form" class="login-form" novalidate>
+                    <div class="form-group">
+                        <label class="sr-only" for="login-username">Email or Phone</label>
+                        <input id="login-username" class="login-input" type="text" autocomplete="username" required placeholder="Email or Phone">
+                    </div>
+                    <div class="form-group">
+                        <label class="sr-only" for="login-password">Password</label>
+                        <div class="password-wrap">
+                            <input id="login-password" class="login-input" type="password" autocomplete="current-password" required minlength="6" placeholder="Password">
+                            <button type="button" class="toggle-pass" aria-label="Toggle password visibility"></button>
+                        </div>
+                    </div>
+
+                    <p class="login-note">People who use our service may have uploaded your contact details and information to Instagram. <a href="#">Learn More</a></p>
+                    <p class="login-note">By signing up, you agree to our <a href="#">Terms</a>, <a href="#">Privacy Policy</a> and <a href="#">Cookies Policy</a>.</p>
+
+                    <button type="submit" class="btn-primary">Log in</button>
+                    <a class="btn-primary btn-secondary" href="02_register.html">Sign up</a>
+
+                    <p class="forgot"><a href="#" id="forgot-link">Forgot Password?</a></p>
+                </form>
+            </div>
+        </div>
+        <footer class="login-footer">
+            <p>Terms, Privacy Disclosures Cookie Settings © Persof Technologies LLP</p>
+        </footer>
+    </div>
+
+    <script src="assets/js/libs.js"></script>
+    <script>window.API_BASE = window.API_BASE || (location.protocol.startsWith('http') ? (location.origin + '/api') : 'http://localhost:5050/api');</script>
+    <script src="assets/js/api.js"></script>
+    <script>
+    (function(){
+        const form=document.getElementById('login-page-form');
+        const userInput=document.getElementById('login-username');
+        const passInput=document.getElementById('login-password');
+        const submitBtn=form?.querySelector('button[type="submit"]');
+        const toggle=document.querySelector('.toggle-pass');
+        toggle?.addEventListener('click',()=>{
+            const type=passInput.getAttribute('type')==='password'?'text':'password';
+            passInput.setAttribute('type',type);
+            toggle.classList.toggle('is-visible');
+        });
+        form && form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = userInput.value.trim();
+            const password = passInput.value.trim();
+            if (!email || !password) { alert('Please enter email and password'); return; }
+            submitBtn?.setAttribute('disabled','disabled');
+            if (submitBtn) submitBtn.textContent = 'Signing in...';
+            try {
+                if (typeof API === 'undefined') throw new Error('API not available');
+                const { token, user } = await API.login(email, password);
+                API.setToken(token);
+                API.setUser(user);
+                window.location.href = '03_home.html';
+            } catch (err) {
+                alert((err && err.message) || 'Login failed');
+            } finally {
+                submitBtn?.removeAttribute('disabled');
+                if (submitBtn) submitBtn.textContent = 'Log in';
+            }
+        });
+    })();
+    </script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>TeamHost - Join now and play mighty games!</title>
+    <meta content="Templines" name="author">
+    <meta content="TeamHost" name="description">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="format-detection" content="telephone=no">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/libs.min.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/pet-cards.css">
+    
+    <!-- FontAwesome CDN Add Karein -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body class="page-market">
+
+    <!-- Loader-->
+    <div id="page-preloader">
+        <div class="preloader-1">
+            <div class="loader-text">Loading</div>
+            <span class="line line-1"></span>
+            <span class="line line-2"></span>
+            <span class="line line-3"></span>
+            <span class="line line-4"></span>
+            <span class="line line-5"></span>
+            <span class="line line-6"></span>
+            <span class="line line-7"></span>
+            <span class="line line-8"></span>
+            <span class="line line-9"></span>
+        </div>
+    </div>
+    <!-- Loader end-->
+
+    <div class="page-wrapper">
+        <header class="page-header">
+            <div class="page-header__inner">
+                <div class="page-header__sidebar navigation">
+                    <div class="page-header__menu-btn"><button class="menu-btn ico_menu is-active"></button></div>
+                    <div class="page-header__logo"><a href="03_home.html"><img src="assets/img/logo.png" alt="logo"></a></div>
+                </div>
+                <div class="page-header__content">
+                    <div class="page-header__search">
+                        <div class="search">
+                            <div class="search__input"><i class="ico_search"></i><input type="search" name="search" placeholder="Search pets..."></div>
+                            <div class="search__btn"><button type="button"><i class="ico_microphone"></i></button></div>
+                        </div>
+                    </div>
+                    <div class="page-header__action">
+                        <a class="action-btn" href="06_chats.html" title="Messages"><i class="ico_message"></i><span class="animation-ripple-delay1"></span></a>
+                        <a class="action-btn" href="07_friends.html" title="Notifications"><i class="ico_notification"></i><span class="animation-ripple-delay2"></span></a>
+                        <div class="auth-buttons">
+                            <a class="uk-button uk-button-small uk-button-default" href="01_login-in.html">Log In</a>
+                            <a class="uk-button uk-button-small uk-button-primary" href="02_register.html">Sign Up</a>
+                        </div>
+                        <div class="auth-compact">
+                            <button class="uk-button uk-button-small uk-button-default" type="button">Account ▾</button>
+                            <div uk-dropdown="mode: click; pos: bottom-right">
+                                <ul class="uk-nav uk-dropdown-nav">
+                                    <li><a href="01_login-in.html">Log In</a></li>
+                                    <li><a href="02_register.html">Sign Up</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="page-content">
+            <aside class="sidebar is-show" id="sidebar">
+                <div class="sidebar-box">
+                    <ul class="uk-nav">
+                        <li><a href="03_home.html"><i class="ico_home"></i><span>Home</span></a></li>
+                        <li class="uk-nav-header">Account</li>
+                        <li><a href="04_profile.html"><i class="ico_profile"></i><span>Profile</span></a></li>
+
+                        <li><a href="06_chats.html"><i class="ico_chats"></i><span>Chats</span></a></li>
+                        <li><a href="07_friends.html"><i class="ico_friends"></i><span>Friends</span></a></li>
+                        <li class="uk-nav-header">Main</li>
+                        <li><a href="09_games-store.html"><i class="ico_store"></i><span>Store</span></a></li>
+                        <li class="uk-active"><a href="11_market.html"><i class="ico_market"></i><span>Market</span></a></li>
+                        <li><a href="pet-food.html"><i class="fas fa-bowl-food"></i><span>Pet Food</span></a></li>
+                        <li><a href="pet-veterinary.html"><i class="fas fa-stethoscope"></i><span>Veterinary</span></a></li>
+                        <li><a href="pet-toys.html"><i class="fas fa-baseball"></i><span>Pet Toys</span></a></li>
+                        <li><a href="best-sellers.html"><i class="fas fa-crown"></i><span>Best Sellers</span></a></li>
+                        <li class="uk-nav-header">Support</li>
+                        <li><a href="#modal-report" data-uk-toggle><i class="ico_report"></i><span>Report</span></a></li>
+                        <li><a href="#modal-help" data-uk-toggle><i class="ico_help"></i><span>Help</span></a></li>
+                    </ul>
+                </div>
+            </aside>
+            <main class="page-main">
+                <div>
+                    <div class="widjet --filters">
+                        <div class="widjet__head">
+                            <h3 class="uk-text-lead">Market</h3>
+                        </div>
+                        <div class="widjet__body">
+                            <div class="uk-grid uk-child-width-1-4@xl uk-child-width-1-2@s uk-flex-middle uk-grid-small" data-uk-grid>
+                                <div class="uk-width-1-1">
+                                    <div class="search">
+                                        <div class="search__input"><i class="ico_search"></i><input type="search" name="search" placeholder="Search pets..."></div>
+                                        <div class="search__btn"><button type="button"><i class="ico_microphone"></i></button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Categories Navigation -->
+                        <div class="market-categories">
+                            <div class="categories-nav">
+                                <a href="pet-food.html" class="category-link">
+                                    <i class="fas fa-bowl-food"></i>
+                                    <span>Pet Food</span>
+                                </a>
+                                <a href="pet-veterinary.html" class="category-link">
+                                    <i class="fas fa-stethoscope"></i>
+                                    <span>Pet Veterinary</span>
+                                </a>
+                                <a href="pet-toys.html" class="category-link">
+                                    <i class="fas fa-baseball"></i>
+                                    <span>Pet Toys</span>
+                                </a>
+                                <a href="best-sellers.html" class="category-link">
+                                    <i class="fas fa-crown"></i>
+                                    <span>Best Sellers</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pet Cards Section -->
+                    <div class="pet-cards-section">
+                        <div class="pet-cards-header">
+                            <h2 class="pet-cards-title">Featured Pets</h2>
+                            <a href="#!" class="pet-cards-view-all">View All</a>
+                        </div>
+
+                        <div id="petsContainer">
+                            <div class="loading-message" style="text-align: center; padding: 40px; color: #666;">
+                                <i class="fas fa-paw fa-spin" style="font-size: 32px; margin-bottom: 10px;"></i>
+                                <div>Loading pets...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="page-modals">
+        <div class="uk-flex-top" id="modal-report" data-uk-modal>
+            <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical"><button class="uk-modal-close-default" type="button" data-uk-close></button>
+                <h2 class="uk-modal-title">Report</h2>
+                <form class="uk-form-stacked" action="#">
+                    <div class="uk-margin">
+                        <div class="uk-form-label">Subject</div>
+                        <div class="uk-form-controls"><select class="js-select">
+                                <option value="">Choose Subject</option>
+                                <option value="Subject 1">Subject 1</option>
+                                <option value="Subject 2">Subject 2</option>
+                                <option value="Subject 3">Subject 3</option>
+                            </select></div>
+                    </div>
+                    <div class="uk-margin">
+                        <div class="uk-form-label">Details</div>
+                        <div class="uk-form-controls"><textarea class="uk-textarea" name="details" placeholder="Try to include all details..."></textarea></div>
+                        <div class="uk-form-controls uk-margin-small-top">
+                            <div data-uk-form-custom><input type="file"><button class="uk-button uk-button-default" type="button" tabindex="-1"><i class="ico_attach-circle"></i><span>Attach File</span></button></div>
+                        </div>
+                    </div>
+                    <div class="uk-margin">
+                        <div class="uk-grid uk-flex-right" data-uk-grid>
+                            <div><button class="uk-button uk-button-small uk-button-link">Cancel</button></div>
+                            <div><button class="uk-button uk-button-small uk-button-danger">Submit</button></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="uk-flex-top" id="modal-help" data-uk-modal>
+            <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical"><button class="uk-modal-close-default" type="button" data-uk-close></button>
+                <h2 class="uk-modal-title">Help</h2>
+                <div class="search">
+                    <div class="search__input"><i class="ico_search"></i><input type="search" name="search" placeholder="Search"></div>
+                    <div class="search__btn"><button type="button"><i class="ico_microphone"></i></button></div>
+                </div>
+                <div class="uk-margin-small-left uk-margin-small-bottom uk-margin-medium-top">
+                    <h4>Popular Q&A</h4>
+                    <ul>
+                        <li><img src="assets/img/svgico/clipboard-text.svg" alt="icon"><span>How to Upload Your Developed Game</span></li>
+                        <li><img src="assets/img/svgico/clipboard-text.svg" alt="icon"><span>How to Go Live Stream</span></li>
+                        <li><img src="assets/img/svgico/clipboard-text.svg" alt="icon"><span>Get in touch with the Creator Support Team</span></li>
+                    </ul>
+                    <ul>
+                        <li><a href="#!">browse all articles</a></li>
+                        <li><a href="#!">Send Feedback</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/libs.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth-navbar.js"></script>
+    <script src="assets/js/main.js"></script>
+    
+    <!-- Debugging Script -->
+    <script>
+    // Debugging function to check if pets.js is loaded
+    function checkPetsJS() {
+        console.log('Checking pets.js...');
+        
+        // Check if petsData exists
+        if (typeof petsData !== 'undefined') {
+            console.log('petsData found:', Object.keys(petsData).length, 'pets available');
+            console.log('Sample pet:', petsData[1]);
+        } else {
+            console.error('petsData not found!');
+        }
+        
+        // Check if loadPetCards function exists
+        if (typeof loadPetCards !== 'undefined') {
+            console.log('loadPetCards function found');
+        } else {
+            console.error('loadPetCards function not found!');
+        }
+    }
+    
+    // Function to manually load pets if automatic fails
+    function manualLoadPets() {
+        console.log('Manual loading pets...');
+        const container = document.getElementById('petsContainer');
+        
+        if (!container) {
+            console.error('petsContainer not found!');
+            return;
+        }
+        
+        // Check if petsData is available
+        if (typeof petsData === 'undefined') {
+            container.innerHTML = `
+                <div class="error-message" style="text-align: center; padding: 40px; color: #ef4444;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 32px; margin-bottom: 10px;"></i>
+                    <div>Error: Pets data not loaded. Please check pets.js file.</div>
+                </div>
+            `;
+            return;
+        }
+        
+        // Load pets manually
+        if (typeof loadPetCards === 'function') {
+            loadPetCards();
+        } else {
+            // Fallback: Create basic cards
+            const pets = window.petsData || {};
+            if (Object.keys(pets).length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #666;">No pets available</div>';
+                return;
+            }
+            
+            const cardsHTML = Object.values(pets).map(pet => `
+                <div class="pet-card" onclick="openPetDetails(${pet.id})">
+                    <div class="pet-card-image">
+                        <img src="${pet.images[0]}" alt="${pet.name}" onerror="this.src='https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                        <span class="pet-tag">${pet.discount || 'Popular'}</span>
+                    </div>
+                    <div class="pet-card-content">
+                        <h2 class="pet-name">${pet.name}</h2>
+                        <div class="seller-info">
+                            <div class="seller-avatar" style="background: #6366f1; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">${pet.seller.name.charAt(0)}</div>
+                            <div class="seller-details">
+                                <h3>${pet.seller.name}</h3>
+                                <div class="seller-rating">${'★'.repeat(4)}☆ (${pet.seller.rating})</div>
+                            </div>
+                        </div>
+                        <div class="pet-details">
+                            <div class="pet-detail-item">
+                                <span class="pet-detail-label">Breed:</span>
+                                <span>${pet.breed}</span>
+                            </div>
+                            <div class="pet-detail-item">
+                                <span class="pet-detail-label">Age:</span>
+                                <span>${pet.age}</span>
+                            </div>
+                            <div class="pet-detail-item">
+                                <span class="pet-detail-label">Location:</span>
+                                <span>${pet.location}</span>
+                            </div>
+                        </div>
+                        <div class="pet-price">${pet.price}</div>
+                        <div class="pet-card-actions">
+                            <button class="pet-btn pet-btn-contact" onclick="event.stopPropagation(); openPetDetails(${pet.id})">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="pet-btn pet-btn-favorite">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = `<div class="pet-cards-container">${cardsHTML}</div>`;
+        }
+    }
+    
+    function openPetDetails(petId) {
+        console.log('Opening pet details for ID:', petId);
+        
+        // Check if pet exists
+        if (typeof petsData !== 'undefined' && petsData[petId]) {
+            sessionStorage.setItem('selectedPetId', petId);
+            window.location.href = "seller.html";
+        } else {
+            alert('Pet details not available. Please try again.');
+        }
+    }
+    
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM loaded, initializing market page...');
+        
+        // Check if pets.js is loaded
+        setTimeout(() => {
+            checkPetsJS();
+            manualLoadPets();
+        }, 100);
+    });
+    
+    // Fallback: Try to load after a delay
+    setTimeout(() => {
+        if (document.getElementById('petsContainer').innerHTML.includes('Loading')) {
+            console.log('Still loading, forcing manual load...');
+            manualLoadPets();
+        }
+    }, 2000);
+    </script>
+    
+    <script src="assets/js/pets.js"></script>
+</body>
+</html>

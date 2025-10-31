@@ -1,0 +1,13 @@
+{
+  "name": "persof-platform",
+  "version": "1.0.0",
+  "description": "Persof pet social platform with MongoDB backend",
+  "scripts": {
+    "dev": "cd server && npm run dev",
+    "start": "cd server && npm start",
+    "install-all": "npm install && cd server && npm install"
+  },
+  "dependencies": {
+    "mongodb": "^6.19.0"
+  }
+}

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Friends - TeamHost</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #F46119;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #ff7a34;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .friend-item {
+            padding: 10px;
+            border: 1px solid #ddd;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+        input {
+            padding: 8px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐾 Debug Friends System</h1>
+    
+    <div class="section">
+        <h2>Current User</h2>
+        <button onclick="checkAuth()">Check Authentication</button>
+        <pre id="user-info">Click button to check...</pre>
+    </div>
+
+    <div class="section">
+        <h2>My Friends</h2>
+        <button onclick="loadFriends()">Load Friends</button>
+        <button onclick="loadConversations()">Load Conversations</button>
+        <pre id="friends-list">Click button to load...</pre>
+    </div>
+
+    <div class="section">
+        <h2>All Users</h2>
+        <button onclick="loadAllUsers()">Load All Users</button>
+        <pre id="users-list">Click button to load...</pre>
+    </div>
+
+    <div class="section">
+        <h2>Send Friend Request</h2>
+        <input type="email" id="friend-email" placeholder="Enter friend's email">
+        <button onclick="sendFriendRequest()">Send Request</button>
+        <pre id="request-result"></pre>
+    </div>
+
+    <div class="section">
+        <h2>Friend Requests (Received)</h2>
+        <button onclick="loadRequests()">Load Requests</button>
+        <div id="requests-list"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5050/api';
+        
+        function getToken() {
+            return localStorage.getItem('auth_token_v1') || localStorage.getItem('token');
+        }
+
+        async function checkAuth() {
+            const token = getToken();
+            const user = localStorage.getItem('auth_user_v1');
+            document.getElementById('user-info').textContent = JSON.stringify({
+                token: token ? token.substring(0, 20) + '...' : 'No token',
+                user: user ? JSON.parse(user) : 'No user'
+            }, null, 2);
+        }
+
+        async function loadFriends() {
+            try {
+                const response = await fetch(`${API_BASE}/friends`, {
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                const friends = await response.json();
+                document.getElementById('friends-list').textContent = JSON.stringify(friends, null, 2);
+            } catch(e) {
+                document.getElementById('friends-list').textContent = 'Error: ' + e.message;
+            }
+        }
+
+        async function loadConversations() {
+            try {
+                const response = await fetch(`${API_BASE}/chats/conversations`, {
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                const convs = await response.json();
+                document.getElementById('friends-list').textContent = 'Conversations:\n' + JSON.stringify(convs, null, 2);
+            } catch(e) {
+                document.getElementById('friends-list').textContent = 'Error: ' + e.message;
+            }
+        }
+
+        async function loadAllUsers() {
+            try {
+                const response = await fetch(`${API_BASE}/users/search?q=`, {
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                const users = await response.json();
+                document.getElementById('users-list').textContent = JSON.stringify(users, null, 2);
+            } catch(e) {
+                document.getElementById('users-list').textContent = 'Error: ' + e.message;
+            }
+        }
+
+        async function sendFriendRequest() {
+            const email = document.getElementById('friend-email').value;
+            if (!email) {
+                alert('Please enter email');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/friend-requests`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${getToken()}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ friendEmail: email })
+                });
+                const result = await response.json();
+                document.getElementById('request-result').textContent = JSON.stringify(result, null, 2);
+                
+                if (response.ok) {
+                    alert('Friend request sent!');
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch(e) {
+                document.getElementById('request-result').textContent = 'Error: ' + e.message;
+            }
+        }
+
+        async function loadRequests() {
+            try {
+                const response = await fetch(`${API_BASE}/friend-requests`, {
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                const requests = await response.json();
+                
+                const container = document.getElementById('requests-list');
+                if (requests.length === 0) {
+                    container.innerHTML = '<p>No pending requests</p>';
+                    return;
+                }
+                
+                container.innerHTML = requests.map(req => `
+                    <div class="friend-item">
+                        <strong>${req.fromName}</strong> wants to be your friend
+                        <br>
+                        <button onclick="acceptRequest('${req._id}')">Accept</button>
+                        <button onclick="rejectRequest('${req._id}')">Reject</button>
+                    </div>
+                `).join('');
+            } catch(e) {
+                document.getElementById('requests-list').textContent = 'Error: ' + e.message;
+            }
+        }
+
+        async function acceptRequest(id) {
+            try {
+                const response = await fetch(`${API_BASE}/friend-requests/${id}/accept`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                const result = await response.json();
+                alert('Friend added!');
+                loadRequests();
+                loadFriends();
+            } catch(e) {
+                alert('Error: ' + e.message);
+            }
+        }
+
+        async function rejectRequest(id) {
+            try {
+                const response = await fetch(`${API_BASE}/friend-requests/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                alert('Request rejected');
+                loadRequests();
+            } catch(e) {
+                alert('Error: ' + e.message);
+            }
+        }
+
+        // Auto-load on page load
+        window.onload = () => {
+            checkAuth();
+            loadFriends();
+        };
+    </script>
+</body>
+</html>

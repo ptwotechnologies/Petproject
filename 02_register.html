@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>TeamHost - Join now and play mighty games!</title>
+    <meta content="Templines" name="author">
+    <meta content="TeamHost" name="description">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="format-detection" content="telephone=no">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/libs.min.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/register-custom.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="page-login">
+
+    <!-- Loader-->
+    <div id="page-preloader">
+        <div class="preloader-1">
+            <div class="loader-text">Loading</div>
+            <span class="line line-1"></span>
+            <span class="line line-2"></span>
+            <span class="line line-3"></span>
+            <span class="line line-4"></span>
+            <span class="line line-5"></span>
+            <span class="line line-6"></span>
+            <span class="line line-7"></span>
+            <span class="line line-8"></span>
+            <span class="line line-9"></span>
+        </div>
+    </div>
+    <!-- Loader end-->
+
+    <div class="login-hero">
+        <div class="login-layout">
+            <div class="login-brand">
+                <img class="login-brand__logo" src="assets/img/logo.png" alt="Persof logo">
+                <p class="login-brand__tag">Allows you to get funding,<br>resources and investor connect</p>
+            </div>
+
+            <div class="login-card" role="region" aria-labelledby="register-title">
+                <div class="login-card__logo">
+                    <img src="assets/img/logo.png" alt="Persof logo" />
+                </div>
+                <h2 id="register-title" class="login-title">Get the most benefits from our pool of possible clients for you</h2>
+
+                <form id="register-page-form" class="login-form register-form" novalidate>
+                    <!-- Step 1: Basic Info -->
+                    <div class="form-step" id="step-1">
+                        <div class="form-group">
+                            <label class="sr-only" for="reg-email">Email</label>
+                            <input id="reg-email" class="login-input" type="email" required placeholder="Email" autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label class="sr-only" for="reg-password">Password</label>
+                            <div class="password-wrap">
+                                <input id="reg-password" class="login-input" type="password" required minlength="6" placeholder="Password" autocomplete="new-password">
+                                <button type="button" class="toggle-pass" aria-label="Toggle password visibility"></button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="sr-only" for="reg-mobile">Mobile or Phone</label>
+                            <input id="reg-mobile" class="login-input" type="tel" required placeholder="Mobile or Phone">
+                        </div>
+                        <div class="form-group">
+                            <label class="sr-only" for="reg-pet-name">Pet Name</label>
+                            <input id="reg-pet-name" class="login-input" type="text" required placeholder="Pet Name">
+                        </div>
+                        <div class="form-group">
+                            <label class="sr-only" for="reg-pet-color">Pet Color</label>
+                            <input id="reg-pet-color" class="login-input" type="text" required placeholder="Pet Color">
+                        </div>
+                        <div class="form-group">
+                            <label class="sr-only" for="reg-owner-name">Pet Owner Name</label>
+                            <input id="reg-owner-name" class="login-input" type="text" required placeholder="Pet Owner Name">
+                        </div>
+                        <button type="button" class="btn-primary" id="next-step-btn">Continue</button>
+                    </div>
+
+                    <!-- Step 2: Pet Details -->
+                    <div class="form-step" id="step-2" style="display:none;">
+                        <div class="form-group">
+                            <label class="sr-only" for="reg-pet-breed">Pet Breed</label>
+                            <select id="reg-pet-breed" class="login-input" required>
+                                <option value="">Select Pet Breed</option>
+                                <option value="labrador">Labrador</option>
+                                <option value="golden-retriever">Golden Retriever</option>
+                                <option value="german-shepherd">German Shepherd</option>
+                                <option value="bulldog">Bulldog</option>
+                                <option value="beagle">Beagle</option>
+                                <option value="poodle">Poodle</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="sr-only" for="reg-dob">Date of Birth</label>
+                            <input id="reg-dob" class="login-input" type="date" required placeholder="Date of Birth">
+                        </div>
+                        <div class="form-group file-upload-group">
+                            <label for="reg-certificate" class="file-upload-label">
+                                <span class="file-upload-btn">
+                                    <i class="ico_attach-circle"></i>
+                                    <span class="file-upload-text">Upload Pet Certificate</span>
+                                </span>
+                                <span class="file-upload-name" id="cert-file-name">No file chosen</span>
+                            </label>
+                            <input id="reg-certificate" type="file" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                        </div>
+                        <div class="form-group file-upload-group">
+                            <label for="reg-pet-image" class="file-upload-label">
+                                <span class="file-upload-btn">
+                                    <i class="ico_image"></i>
+                                    <span class="file-upload-text">Upload Pet Image</span>
+                                </span>
+                                <span class="file-upload-name" id="image-file-name">No file chosen</span>
+                            </label>
+                            <input id="reg-pet-image" type="file" accept="image/*" style="display: none;">
+                        </div>
+                        <button type="submit" class="btn-primary">Complete Registration</button>
+                        <button type="button" class="btn-primary btn-secondary" id="back-step-btn">Back</button>
+                    </div>
+
+                    <p class="login-note">Already have an account? <a href="01_login-in.html">Log In</a></p>
+                </form>
+            </div>
+        </div>
+        <footer class="login-footer">
+            <p>Terms, Privacy Disclosures Cookie Settings © Persof Technologies LLP</p>
+        </footer>
+    </div>
+
+    <script src="assets/js/libs.js"></script>
+    <script>window.API_BASE = window.API_BASE || (location.protocol.startsWith('http') ? (location.origin + '/api') : 'http://localhost:5050/api');</script>
+    <script src="assets/js/api.js"></script>
+    <script>
+    (function(){
+        const form = document.getElementById('register-page-form');
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const nextBtn = document.getElementById('next-step-btn');
+        const backBtn = document.getElementById('back-step-btn');
+        const password = document.getElementById('reg-password');
+        const toggle = document.querySelector('.toggle-pass');
+        const certInput = document.getElementById('reg-certificate');
+        const certFileName = document.getElementById('cert-file-name');
+        const imageInput = document.getElementById('reg-pet-image');
+        const imageFileName = document.getElementById('image-file-name');
+
+        // Password toggle
+        toggle?.addEventListener('click', () => {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            toggle.classList.toggle('is-visible');
+        });
+
+        // File upload handlers
+        certInput?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                certFileName.textContent = file.name;
+                certFileName.style.color = '#ff6b35';
+            } else {
+                certFileName.textContent = 'No file chosen';
+                certFileName.style.color = '';
+            }
+        });
+
+        imageInput?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                imageFileName.textContent = file.name;
+                imageFileName.style.color = '#ff6b35';
+            } else {
+                imageFileName.textContent = 'No file chosen';
+                imageFileName.style.color = '';
+            }
+        });
+
+        // Multi-step navigation
+        nextBtn?.addEventListener('click', () => {
+            // Validate step 1 fields
+            const step1Inputs = step1.querySelectorAll('input[required]');
+            let valid = true;
+            step1Inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    valid = false;
+                    input.classList.add('error');
+                } else {
+                    input.classList.remove('error');
+                }
+            });
+            
+            if (valid) {
+                step1.style.display = 'none';
+                step2.style.display = 'block';
+            } else {
+                alert('Please fill in all required fields');
+            }
+        });
+
+        backBtn?.addEventListener('click', () => {
+            step2.style.display = 'none';
+            step1.style.display = 'block';
+        });
+
+        // Helper to convert file to base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Form submission
+        form?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('reg-email').value.trim();
+            const pass = document.getElementById('reg-password').value.trim();
+            const mobile = document.getElementById('reg-mobile').value.trim();
+            const petName = document.getElementById('reg-pet-name').value.trim();
+            const petColor = document.getElementById('reg-pet-color').value.trim();
+            const ownerName = document.getElementById('reg-owner-name').value.trim();
+            const petBreed = document.getElementById('reg-pet-breed').value;
+            const dob = document.getElementById('reg-dob').value;
+            
+            if (!email || !pass || !petName) {
+                alert('Please enter email, password, and pet name');
+                return;
+            }
+
+            const submitBtn = step2.querySelector('button[type="submit"]');
+            submitBtn?.setAttribute('disabled', 'disabled');
+            if (submitBtn) submitBtn.textContent = 'Creating Account...';
+
+            try {
+                if (typeof API === 'undefined') throw new Error('API not available');
+                
+                // Prepare registration data
+                const registrationData = {
+                    email,
+                    password: pass,
+                    name: ownerName || petName,
+                    petName,
+                    username: petName,
+                    location: mobile,
+                    dob,
+                    petColor,
+                    petBreed
+                };
+
+                // Handle certificate file
+                if (certInput.files[0]) {
+                    registrationData.certificate = await fileToBase64(certInput.files[0]);
+                }
+
+                // Handle pet image file
+                if (imageInput.files[0]) {
+                    registrationData.avatar = await fileToBase64(imageInput.files[0]);
+                }
+
+                const { token, user } = await API.register(registrationData);
+                API.setToken(token);
+                API.setUser(user);
+                window.location.href = '03_home.html';
+            } catch (err) {
+                alert((err && err.message) || 'Registration failed');
+            } finally {
+                submitBtn?.removeAttribute('disabled');
+                if (submitBtn) submitBtn.textContent = 'Complete Registration';
+            }
+        });
+    })();
+    </script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

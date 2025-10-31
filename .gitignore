@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+server/node_modules/
+package-lock.json
+server/package-lock.json
+
+# Environment variables
+.env
+.env.local
+.env.production
+server/.env
+
+# Vercel
+.vercel
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build outputs
+dist/
+build/
+
+# Temporary files
+*.tmp
+*.temp
+update-fonts.ps1
+
+# Documentation (optional - remove if you want to include these)
+*.md
+!README.md

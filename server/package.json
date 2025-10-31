@@ -1,0 +1,20 @@
+{
+  "name": "teamhost-backend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Minimal Express backend for TeamHost to connect to MongoDB and expose API endpoints.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "mongodb": "^6.8.0"
+  }
+}

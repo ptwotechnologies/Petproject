@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>TeamHost - Join now and play mighty games!</title>
+    <meta content="Templines" name="author">
+    <meta content="TeamHost" name="description">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="format-detection" content="telephone=no">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/libs.min.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="page-profile">
+
+
+    
+
+    <!-- Loader-->
+    <div id="page-preloader">
+        <div class="preloader-1">
+            <div class="loader-text">Loading</div>
+            <span class="line line-1"></span>
+            <span class="line line-2"></span>
+            <span class="line line-3"></span>
+            <span class="line line-4"></span>
+            <span class="line line-5"></span>
+            <span class="line line-6"></span>
+            <span class="line line-7"></span>
+            <span class="line line-8"></span>
+            <span class="line line-9"></span>
+        </div>
+
+    </div>
+    <!-- Loader end-->
+
+
+    <div class="page-wrapper">
+        <header class="page-header">
+            <div class="page-header__inner">
+                <div class="page-header__sidebar navigation">
+                    <div class="page-header__menu-btn"><button class="menu-btn ico_menu is-active"></button></div>
+                    <div class="page-header__logo"><a href="03_home.html"><img src="assets/img/logo.png" alt="logo"></a></div>
+                </div>
+                <div class="page-header__content">
+                    <div class="page-header__search">
+                        <div class="search">
+                            <div class="search__input"><i class="ico_search"></i><input type="search" name="search" placeholder="Search"></div>
+                            <div class="search__btn"><button type="button"><i class="ico_microphone"></i></button></div>
+                        </div>
+                    </div>
+                    <div class="page-header__action">
+                        <div class="navbar-user">
+                            <button class="uk-button uk-button-small uk-button-default" id="navbar-username-btn">
+                                <i class="ico_profile"></i> <span id="navbar-username"></span> ▾
+                            </button>
+                            <div uk-dropdown="mode: click; pos: bottom-right">
+                                <ul class="uk-nav uk-dropdown-nav">
+                                    <li><a href="04_profile.html">Profile</a></li>
+                                    <li><a href="01_login-in.html">Log Out</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="page-content">
+            <aside class="sidebar is-show" id="sidebar">
+                <div class="sidebar-box">
+                    <ul class="uk-nav">
+                        <li><a href="03_home.html"><i class="ico_home"></i><span>Home</span></a></li>
+                        <li class="uk-nav-header">Account</li>
+                        <li class="uk-active"><a href="04_profile.html"><i class="ico_profile"></i><span>Profile</span></a></li>
+                        <!-- Favourites link removed -->
+                        <li><a href="06_chats.html"><i class="ico_chats"></i><span>Chats</span></a></li>
+                        <li><a href="07_friends.html"><i class="ico_friends"></i><span>Friends</span></a></li>
+                        <!-- Wallet removed -->
+                        <li class="uk-nav-header">Main</li>
+                        <li><a href="09_games-store.html"><i class="ico_store"></i><span>Store</span></a></li>
+                        <li><a href="11_market.html"><i class="ico_market"></i><span>Market</span></a></li>
+                        <!-- Streams removed -->
+                        <li><a href="13_community.html"><i class="ico_community"></i><span>Community</span></a></li>
+                        <li class="uk-nav-header">Support</li>
+                        <li><a href="#modal-report" data-uk-toggle><i class="ico_report"></i><span>Report</span></a></li>
+                        <li><a href="#modal-help" data-uk-toggle><i class="ico_help"></i><span>Help</span></a></li>
+                    </ul>
+                </div>
+            </aside>
+            <main class="page-main">
+                <div class="ig-profile" id="ig-profile-root">
+                    <div class="ig-profile__top">
+                        <div class="ig-profile__avatar-wrap">
+                            <div class="ig-profile__avatar-ring">
+                                <img id="pet-avatar" class="ig-profile__avatar" src="assets/img/profile.png" alt="Avatar">
+                            </div>
+                        </div>
+                        <div class="ig-profile__userblock">
+                            <div class="ig-profile__row ig-profile__row--header">
+                                <h1 id="pet-name-display" class="ig-profile__username">yourpetname</h1>
+                                <div class="ig-profile__actions">
+                                    <button id="edit-pet-btn" class="uk-button uk-button-small uk-button-default">Edit profile</button>
+                                    <label class="uk-button uk-button-small uk-button-default ig-profile__upload-trigger">Change Photo<input type="file" id="pet-avatar-input" accept="image/*" hidden></label>
+                                </div>
+                            </div>
+                            <ul class="ig-profile__stats" id="ig-stats">
+                                <li><span id="stat-posts">0</span> posts</li>
+                                <li><span id="stat-followers">0</span> followers</li>
+                                <li><span id="stat-following">0</span> following</li>
+                            </ul>
+                            <div class="ig-profile__bio" id="pet-bio-display">
+                                Add a short bio about your pet.
+                            </div>
+                            <div class="ig-profile__extra" id="ig-extra-link" hidden></div>
+                        </div>
+                    </div>
+                    
+                    <div class="ig-tabs" id="ig-tabs">
+                        <div class="ig-tabs__nav" role="tablist">
+                            <button class="is-active" data-tab="photos" title="Photos"><span class="ico_grid"></span> <span>Photos</span></button>
+                            <button data-tab="videos" title="Videos"><span class="ico_favourites"></span> <span>Videos</span></button>
+                            <button data-tab="tags" title="Tags"><span class="ico_profile"></span> <span>Tags</span></button>
+                        </div>
+                        <div class="ig-tabs__panels">
+                            <div class="ig-tabs__panel is-active" id="tab-photos">
+                                <div class="ig-upload-bar">
+                                    <label class="uk-button uk-button-small uk-button-default">Add Photos<input type="file" id="pet-photo-input" accept="image/*" hidden multiple></label>
+                                </div>
+                                <div class="ig-gallery" id="pet-photos"></div>
+                            </div>
+                            <div class="ig-tabs__panel" id="tab-videos">
+                                <div class="ig-upload-bar">
+                                    <label class="uk-button uk-button-small uk-button-default">Add Videos<input type="file" id="pet-video-input" accept="video/*" hidden multiple></label>
+                                </div>
+                                <div id="pet-videos" class="ig-video-grid uk-text-muted">No videos uploaded.</div>
+                            </div>
+                            <div class="ig-tabs__panel" id="tab-tags">
+                                <div class="ig-tags uk-text-muted" id="pet-tags">No tags yet.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="page-modals">
+        <!-- Edit Profile Modal -->
+        <div class="uk-flex-top" id="modal-edit-profile" data-uk-modal>
+            <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical ig-edit-modal">
+                <button class="uk-modal-close-default" type="button" data-uk-close></button>
+                <h2 class="uk-modal-title">Edit Profile</h2>
+                <form id="edit-profile-form" class="uk-form-stacked">
+                    <div class="uk-grid uk-grid-small" data-uk-grid>
+                        <div class="uk-width-1-1 uk-width-1-2@m">
+                            <div class="uk-margin">
+                                <label class="uk-form-label" for="edit-name">Username</label>
+                                <div class="uk-form-controls"><input id="edit-name" class="uk-input" type="text" maxlength="40" placeholder="Username"></div>
+                            </div>
+                            <div class="uk-margin">
+                                <label class="uk-form-label" for="edit-bio">Bio</label>
+                                <div class="uk-form-controls"><textarea id="edit-bio" class="uk-textarea" rows="5" maxlength="200" placeholder="Short bio..."></textarea></div>
+                                <div class="uk-text-meta"><span id="bio-count">0</span>/200</div>
+                            </div>
+                        </div>
+                        <div class="uk-width-1-1 uk-width-1-2@m">
+                            <h4 class="uk-margin-small-bottom">Documentation</h4>
+                            <div class="uk-flex uk-flex-middle uk-flex-between uk-margin-small-bottom">
+                                <label class="uk-button uk-button-small uk-button-default">Add Files<input type="file" id="edit-docs-input" hidden multiple accept="image/*,.pdf"></label>
+                                <small class="uk-text-muted">Double click tags panel (outside this modal) to add tags.</small>
+                            </div>
+                            <ul id="edit-docs-list" class="ig-docs-list uk-margin-remove-top"></ul>
+                            <hr>
+                            <h4 class="uk-margin-small-bottom">Certificate</h4>
+                            <div class="uk-margin-small">
+                                <label class="uk-button uk-button-small uk-button-default">Upload Certificate<input type="file" id="edit-cert-input" hidden accept="image/*,.pdf"></label>
+                                <div id="edit-cert-preview" class="uk-margin-small-top uk-text-muted">No certificate uploaded.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="uk-margin-large-top uk-text-right">
+                        <button class="uk-button uk-button-default uk-modal-close" type="button">Cancel</button>
+                        <button class="uk-button uk-button-primary" type="submit">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="uk-flex-top" id="modal-report" data-uk-modal>
+            <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical"><button class="uk-modal-close-default" type="button" data-uk-close></button>
+                <h2 class="uk-modal-title">Report</h2>
+                <form class="uk-form-stacked" action="#">
+                    <div class="uk-margin">
+                        <div class="uk-form-label">Subject</div>
+                        <div class="uk-form-controls"><select class="js-select">
+                                <option value="">Choose Subject</option>
+                                <option value="Subject 1">Subject 1</option>
+                                <option value="Subject 2">Subject 2</option>
+                                <option value="Subject 3">Subject 3</option>
+                            </select></div>
+                    </div>
+                    <div class="uk-margin">
+                        <div class="uk-form-label">Details</div>
+                        <div class="uk-form-controls"><textarea class="uk-textarea" name="details" placeholder="Try to include all details..."></textarea></div>
+                        <div class="uk-form-controls uk-margin-small-top">
+                            <div data-uk-form-custom><input type="file"><button class="uk-button uk-button-default" type="button" tabindex="-1"><i class="ico_attach-circle"></i><span>Attach File</span></button></div>
+                        </div>
+                    </div>
+                    <div class="uk-margin">
+                        <div class="uk-grid uk-flex-right" data-uk-grid>
+                            <div><button class="uk-button uk-button-small uk-button-link">Cancel</button></div>
+                            <div><button class="uk-button uk-button-small uk-button-danger">Submit</button></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="uk-flex-top" id="modal-help" data-uk-modal>
+            <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical"><button class="uk-modal-close-default" type="button" data-uk-close></button>
+                <h2 class="uk-modal-title">Help</h2>
+                <div class="search">
+                    <div class="search__input"><i class="ico_search"></i><input type="search" name="search" placeholder="Search"></div>
+                    <div class="search__btn"><button type="button"><i class="ico_microphone"></i></button></div>
+                </div>
+                <div class="uk-margin-small-left uk-margin-small-bottom uk-margin-medium-top">
+                    <h4>Popular Q&A</h4>
+                    <ul>
+                        <li><img src="assets/img/svgico/clipboard-text.svg" alt="icon"><span>How to Upload Your Developed Game</span></li>
+                        <li><img src="assets/img/svgico/clipboard-text.svg" alt="icon"><span>How to Go Live Stream</span></li>
+                        <li><img src="assets/img/svgico/clipboard-text.svg" alt="icon"><span>Get in touch with the Creator Support Team</span></li>
+                    </ul>
+                    <ul>
+                        <li><a href="04_profile.html">browse all articles</a></li>
+                        <li><a href="04_profile.html">Send Feedback</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/libs.js"></script>
+    <script>
+    (function(){
+        const el = s=>document.querySelector(s);
+        const els = s=>Array.from(document.querySelectorAll(s));
+        // Helper for file to base64
+        const toBase64 = file=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});
+
+        // Elements
+        const nameDisplay = el('#pet-name-display');
+        const bioDisplay = el('#pet-bio-display');
+        const avatarImg = el('#pet-avatar');
+        const photosWrap = el('#pet-photos');
+        const videosWrap = el('#pet-videos');
+        const tagsWrap = el('#pet-tags');
+        const statsPosts = el('#stat-posts');
+
+        // Profile state (from backend)
+        let profile = null;
+        let currentUser = null;
+
+        // Hydrate user and profile from backend
+        async function hydrateProfile(){
+            try{
+                if(typeof API !== 'undefined'){
+                    currentUser = API.getUser ? API.getUser() : null;
+                    if(!currentUser && API.token && API.token()){
+                        currentUser = await API.me();
+                        if(currentUser) API.setUser(currentUser);
+                    }
+                    // Fetch profile from backend
+                    profile = await API.getProfile();
+                    render();
+                    // Set navbar username
+                    const navSpan = document.getElementById('navbar-username');
+                    if(navSpan){
+                        const display = (currentUser && (currentUser.username || currentUser.petName || currentUser.name)) || (currentUser && currentUser.email ? currentUser.email.split('@')[0] : '');
+                        navSpan.textContent = display;
+                    }
+                }
+            }catch(err){
+                console.warn('Could not load user/profile from API:', err.message);
+            }
+        }
+
+        function render(){
+            // Display username/petName from currentUser (users collection)
+            let petDisplay = 'yourpetname';
+            
+            // Priority: currentUser.petName, currentUser.username, currentUser.name, email
+            if (currentUser) {
+                petDisplay = currentUser.petName || currentUser.username || currentUser.name || 
+                            (currentUser.email ? currentUser.email.split('@')[0] : 'yourpetname');
+            }
+            
+            nameDisplay.textContent = petDisplay;
+            bioDisplay.textContent = (profile && profile.bio) || 'Add a short bio about your pet.';
+            if(profile && profile.avatar) avatarImg.src = profile.avatar;
+            // Photos grid
+            photosWrap.innerHTML='';
+            if(profile && Array.isArray(profile.photos)){
+                profile.photos.forEach((src,i)=>{
+                    const d=document.createElement('div'); d.className='ig-gallery__item';
+                    d.innerHTML=`<div class=\"ig-gallery__media\"><img src=\"${src}\" alt=\"photo\"><button data-i=\"${i}\" class=\"ig-remove ig-remove--photo\" title=\"Remove\">&times;</button></div>`;
+                    photosWrap.appendChild(d);
+                });
+                statsPosts.textContent = profile.photos.length;
+            } else {
+                statsPosts.textContent = '0';
+            }
+            // Videos
+            if(profile && Array.isArray(profile.videos) && profile.videos.length){
+                videosWrap.innerHTML='';
+                profile.videos.forEach((src,i)=>{
+                    const wrap=document.createElement('div'); wrap.className='ig-video-item';
+                    wrap.innerHTML=`<video src=\"${src}\" controls></video><button data-i=\"${i}\" class=\"ig-remove ig-remove--video\" title=\"Remove\">&times;</button>`;
+                    videosWrap.appendChild(wrap);
+                });
+            } else {
+                videosWrap.textContent = 'No videos uploaded.';
+            }
+            // Tags
+            if(profile && Array.isArray(profile.tags) && profile.tags.length){
+                tagsWrap.innerHTML = profile.tags.map(t=>`<span class=\"ig-tag\">#${t}</span>`).join(' ');
+            } else {
+                tagsWrap.textContent='No tags yet.';
+            }
+        }
+        hydrateProfile();
+
+        // --- Modal Edit Profile ---
+        const editBtn = el('#edit-pet-btn');
+        const modal = '#modal-edit-profile';
+        const nameInput = el('#edit-name');
+        const bioInput = el('#edit-bio');
+        const bioCount = el('#bio-count');
+        const docsInput = el('#edit-docs-input');
+        const docsList = el('#edit-docs-list');
+        const certInput = el('#edit-cert-input');
+        const certPreview = el('#edit-cert-preview');
+        const editForm = el('#edit-profile-form');
+
+        // Render docs/cert (local only for now)
+        function renderDocs(){
+            docsList.innerHTML='<li class="uk-text-meta">No documents uploaded.</li>';
+        }
+        function renderCert(){
+            certPreview.textContent='No certificate uploaded.';
+        }
+        editBtn.addEventListener('click', ()=>{
+            // Pre-fill with current username from users collection
+            const presetName = (currentUser && (currentUser.petName || currentUser.username || currentUser.name)) || '';
+            nameInput.value = presetName;
+            bioInput.value = (profile && profile.bio) || '';
+            bioCount.textContent = bioInput.value.length;
+            renderDocs();
+            renderCert();
+            if (window.UIkit) { UIkit.modal(modal).show(); }
+            else { document.querySelector(modal).classList.add('uk-open'); }
+        });
+        bioInput.addEventListener('input', ()=>{ bioCount.textContent = bioInput.value.length; });
+        // Docs/cert upload: not yet supported in backend, so just local UI
+        docsInput.addEventListener('change', e=>{ renderDocs(); e.target.value=''; });
+        docsList.addEventListener('click', e=>{ renderDocs(); });
+        certInput.addEventListener('change', e=>{ renderCert(); e.target.value=''; });
+
+        // Save profile to backend (updates both users and profile collections)
+        editForm.addEventListener('submit', async e=>{
+            e.preventDefault();
+            const newUsername = nameInput.value.trim();
+            const newBio = bioInput.value.trim();
+            
+            try {
+                // Update username in users collection
+                if (newUsername) {
+                    await API.updateUser({ username: newUsername, petName: newUsername });
+                }
+                // Update bio in profile collection
+                await API.updateProfile({ bio: newBio });
+                
+                // Reload data
+                await hydrateProfile();
+                if(window.UIkit){ UIkit.modal(modal).hide(); }
+            } catch(err){
+                alert('Failed to update profile: ' + (err.message || err));
+            }
+        });
+
+        // Avatar upload
+        el('#pet-avatar-input').addEventListener('change', async e=>{
+            const f=e.target.files[0]; if(!f) return;
+            const avatar=await toBase64(f);
+            try {
+                await API.updateProfile({ avatar });
+                await hydrateProfile();
+            } catch(err){
+                alert('Failed to update avatar: ' + (err.message || err));
+            }
+        });
+        // Photos upload
+        el('#pet-photo-input').addEventListener('change', async e=>{
+            const files=[...e.target.files]; if(!files.length) return;
+            let newPhotos = profile && Array.isArray(profile.photos) ? [...profile.photos] : [];
+            for(const f of files){ newPhotos.push(await toBase64(f)); }
+            try {
+                await API.updateProfile({ photos: newPhotos });
+                await hydrateProfile();
+            } catch(err){
+                alert('Failed to update photos: ' + (err.message || err));
+            }
+            e.target.value='';
+        });
+        // Videos upload
+        el('#pet-video-input').addEventListener('change', async e=>{
+            const files=[...e.target.files]; if(!files.length) return;
+            let newVideos = profile && Array.isArray(profile.videos) ? [...profile.videos] : [];
+            for(const f of files){ newVideos.push(await toBase64(f)); }
+            try {
+                await API.updateProfile({ videos: newVideos });
+                await hydrateProfile();
+            } catch(err){
+                alert('Failed to update videos: ' + (err.message || err));
+            }
+            e.target.value='';
+        });
+        // Add tag on double click
+        if(tagsWrap){
+            tagsWrap.addEventListener('dblclick', async ()=>{
+                const t=prompt('Add tag (without #)');
+                if(t){
+                    let newTags = profile && Array.isArray(profile.tags) ? [...profile.tags] : [];
+                    newTags.push(t.trim().replace(/^[#]+/,'').slice(0,24));
+                    try {
+                        await API.updateProfile({ tags: newTags });
+                        await hydrateProfile();
+                    } catch(err){
+                        alert('Failed to update tags: ' + (err.message || err));
+                    }
+                }
+            });
+        }
+
+        // Remove handlers
+        photosWrap.addEventListener('click', async e=>{
+            const btn=e.target.closest('.ig-remove--photo'); if(!btn) return;
+            const i=+btn.dataset.i;
+            let newPhotos = profile && Array.isArray(profile.photos) ? [...profile.photos] : [];
+            newPhotos.splice(i,1);
+            try {
+                await API.updateProfile({ photos: newPhotos });
+                await hydrateProfile();
+            } catch(err){
+                alert('Failed to remove photo: ' + (err.message || err));
+            }
+        });
+        videosWrap.addEventListener('click', async e=>{
+            const btn=e.target.closest('.ig-remove--video'); if(!btn) return;
+            const i=+btn.dataset.i;
+            let newVideos = profile && Array.isArray(profile.videos) ? [...profile.videos] : [];
+            newVideos.splice(i,1);
+            try {
+                await API.updateProfile({ videos: newVideos });
+                await hydrateProfile();
+            } catch(err){
+                alert('Failed to remove video: ' + (err.message || err));
+            }
+        });
+
+        // Tabs
+        const tabButtons = els('.ig-tabs__nav button');
+        const panels = els('.ig-tabs__panel');
+        tabButtons.forEach(b=>b.addEventListener('click',()=>{
+            const target = b.dataset.tab;
+            tabButtons.forEach(x=>x.classList.toggle('is-active', x===b));
+            panels.forEach(p=>p.classList.toggle('is-active', p.id==='tab-'+target));
+        }));
+    })();
+    </script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth-navbar.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
